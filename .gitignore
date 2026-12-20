@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Local course identity and final reports contain personal information.
+COURSE_INFO.local.md
+delivery/
+
+# Credentials and local publishing artifacts.
+.env
+.env.*
+!.env.example
+sts-creds.json
+sts-creds.sh
+secrets.tfvars
+secrets.tfvars.*
+publish-tmp/
+cover-tmp/
+*.pem
+*.key
+
+# OS/editor files.
+.DS_Store
+Thumbs.db

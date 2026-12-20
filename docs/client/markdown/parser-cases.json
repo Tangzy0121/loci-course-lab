@@ -1,0 +1,253 @@
+{
+  "version": "markdown-v1-cases-1",
+  "contract": "docs/client/markdown/parser-contract.md",
+  "cases": [
+    {
+      "name": "heading-h2",
+      "markdown": "## 为什么需要单位方向",
+      "expect": [
+        { "kind": "heading", "level": 2, "children": [{ "kind": "text", "text": "为什么需要单位方向" }] }
+      ]
+    },
+    {
+      "name": "heading-h3-with-bold",
+      "markdown": "### 小结:**要点**",
+      "expect": [
+        { "kind": "heading", "level": 3, "children": [{ "kind": "text", "text": "小结:" }, { "kind": "bold", "text": "要点" }] }
+      ]
+    },
+    {
+      "name": "paragraph-inline-styles",
+      "markdown": "这是 **粗体** 与 *斜体* 以及 `code` 的混合。",
+      "expect": [
+        { "kind": "paragraph", "children": [
+          { "kind": "text", "text": "这是 " },
+          { "kind": "bold", "text": "粗体" },
+          { "kind": "text", "text": " 与 " },
+          { "kind": "italic", "text": "斜体" },
+          { "kind": "text", "text": " 以及 " },
+          { "kind": "code", "text": "code" },
+          { "kind": "text", "text": " 的混合。" }
+        ] }
+      ]
+    },
+    {
+      "name": "bold-content-verbatim",
+      "markdown": "**a *b* c**",
+      "expect": [
+        { "kind": "paragraph", "children": [{ "kind": "bold", "text": "a *b* c" }] }
+      ]
+    },
+    {
+      "name": "inline-math",
+      "markdown": "质能方程 $E=mc^2$ 很著名。",
+      "expect": [
+        { "kind": "paragraph", "children": [
+          { "kind": "text", "text": "质能方程 " },
+          { "kind": "math", "text": "E=mc^2" },
+          { "kind": "text", "text": " 很著名。" }
+        ] }
+      ]
+    },
+    {
+      "name": "source-mark",
+      "markdown": "标准化会改变原始空间中的距离。[来源 C2]",
+      "expect": [
+        { "kind": "paragraph", "children": [
+          { "kind": "text", "text": "标准化会改变原始空间中的距离。" },
+          { "kind": "source", "sourceId": "C2" }
+        ] }
+      ]
+    },
+    {
+      "name": "source-mark-unknown-id-still-parsed",
+      "markdown": "结论。[来源 C99]",
+      "note": "解析器照常产出 source 节点;是否可点由渲染层对照章级 sourceAnchors 判定,未知编号按字面文本渲染。",
+      "expect": [
+        { "kind": "paragraph", "children": [
+          { "kind": "text", "text": "结论。" },
+          { "kind": "source", "sourceId": "C99" }
+        ] }
+      ]
+    },
+    {
+      "name": "source-mark-hyphenated-id",
+      "markdown": "结论。[来源 src-label]",
+      "note": "编号字符集含连字符([A-Za-z0-9-]+,合同 §6 裁定 7);fixture 锚点 id 带连字符,可正常解析为 source 节点。",
+      "expect": [
+        { "kind": "paragraph", "children": [
+          { "kind": "text", "text": "结论。" },
+          { "kind": "source", "sourceId": "src-label" }
+        ] }
+      ]
+    },
+    {
+      "name": "source-mark-nonmatching-forms-literal",
+      "markdown": "[来源:C1] 与 【来源 C1】 都不是来源标记。",
+      "expect": [
+        { "kind": "paragraph", "children": [{ "kind": "text", "text": "[来源:C1] 与 【来源 C1】 都不是来源标记。" }] }
+      ]
+    },
+    {
+      "name": "unordered-list",
+      "markdown": "- 第一项\n- 第二项 **加粗**",
+      "expect": [
+        { "kind": "list", "ordered": false, "items": [
+          [{ "kind": "text", "text": "第一项" }],
+          [{ "kind": "text", "text": "第二项 " }, { "kind": "bold", "text": "加粗" }]
+        ] }
+      ]
+    },
+    {
+      "name": "ordered-list",
+      "markdown": "1. 先做这个\n2. 再做那个",
+      "expect": [
+        { "kind": "list", "ordered": true, "items": [
+          [{ "kind": "text", "text": "先做这个" }],
+          [{ "kind": "text", "text": "再做那个" }]
+        ] }
+      ]
+    },
+    {
+      "name": "list-continuation-line",
+      "markdown": "- 第一行\n  续行内容",
+      "expect": [
+        { "kind": "list", "ordered": false, "items": [
+          [{ "kind": "text", "text": "第一行 续行内容" }]
+        ] }
+      ]
+    },
+    {
+      "name": "quote",
+      "markdown": "> 引用内容 [来源 C1]",
+      "expect": [
+        { "kind": "quote", "children": [
+          { "kind": "text", "text": "引用内容 " },
+          { "kind": "source", "sourceId": "C1" }
+        ] }
+      ]
+    },
+    {
+      "name": "table",
+      "markdown": "| 名称 | 符号 |\n| --- | --- |\n| 均值 | $\\mu$ |",
+      "expect": [
+        { "kind": "table",
+          "header": [[{ "kind": "text", "text": "名称" }], [{ "kind": "text", "text": "符号" }]],
+          "rows": [[[{ "kind": "text", "text": "均值" }], [{ "kind": "math", "text": "\\mu" }]]] }
+      ]
+    },
+    {
+      "name": "table-mismatch-downgrade",
+      "markdown": "| a | b |\n| --- |\n| 1 | 2 |",
+      "expect": [
+        { "kind": "paragraph", "children": [{ "kind": "text", "text": "| a | b |\n| --- |\n| 1 | 2 |" }] }
+      ]
+    },
+    {
+      "name": "code-block-with-language",
+      "markdown": "```python\nimport numpy as np\n```",
+      "expect": [
+        { "kind": "code", "language": "python", "text": "import numpy as np" }
+      ]
+    },
+    {
+      "name": "code-block-no-language",
+      "markdown": "```\nplain\n```",
+      "expect": [
+        { "kind": "code", "language": null, "text": "plain" }
+      ]
+    },
+    {
+      "name": "unclosed-fence-downgrade",
+      "markdown": "```python\nx = 1",
+      "expect": [
+        { "kind": "paragraph", "children": [{ "kind": "text", "text": "```python\nx = 1" }] }
+      ]
+    },
+    {
+      "name": "display-formula-fence",
+      "markdown": "$$\nd = \\sqrt{\\sum_i (x_i - y_i)^2}\n$$",
+      "expect": [
+        { "kind": "formula", "text": "d = \\sqrt{\\sum_i (x_i - y_i)^2}", "display": true }
+      ]
+    },
+    {
+      "name": "display-formula-one-line",
+      "markdown": "$$E = mc^2$$",
+      "expect": [
+        { "kind": "formula", "text": "E = mc^2", "display": true }
+      ]
+    },
+    {
+      "name": "unclosed-formula-downgrade",
+      "markdown": "$$\nd = x",
+      "expect": [
+        { "kind": "paragraph", "children": [{ "kind": "text", "text": "$$\nd = x" }] }
+      ]
+    },
+    {
+      "name": "downgrade-h1",
+      "markdown": "# 一级标题",
+      "expect": [
+        { "kind": "paragraph", "children": [{ "kind": "text", "text": "# 一级标题" }] }
+      ]
+    },
+    {
+      "name": "downgrade-h4",
+      "markdown": "#### 四级标题",
+      "expect": [
+        { "kind": "paragraph", "children": [{ "kind": "text", "text": "#### 四级标题" }] }
+      ]
+    },
+    {
+      "name": "html-literal",
+      "markdown": "这里有 <b>HTML</b> 标签",
+      "expect": [
+        { "kind": "paragraph", "children": [{ "kind": "text", "text": "这里有 <b>HTML</b> 标签" }] }
+      ]
+    },
+    {
+      "name": "image-and-link-literal",
+      "markdown": "![图](https://example.com/a.png) 与 [链接](https://example.com)",
+      "expect": [
+        { "kind": "paragraph", "children": [{ "kind": "text", "text": "![图](https://example.com/a.png) 与 [链接](https://example.com)" }] }
+      ]
+    },
+    {
+      "name": "multi-line-paragraph-join",
+      "markdown": "第一行\n第二行",
+      "expect": [
+        { "kind": "paragraph", "children": [{ "kind": "text", "text": "第一行\n第二行" }] }
+      ]
+    },
+    {
+      "name": "article-smoke",
+      "markdown": "## 标题\n\n第一段。\n\n第二段 **强调**。\n\n- 要点一\n- 要点二",
+      "expect": [
+        { "kind": "heading", "level": 2, "children": [{ "kind": "text", "text": "标题" }] },
+        { "kind": "paragraph", "children": [{ "kind": "text", "text": "第一段。" }] },
+        { "kind": "paragraph", "children": [{ "kind": "text", "text": "第二段 " }, { "kind": "bold", "text": "强调" }, { "kind": "text", "text": "。" }] },
+        { "kind": "list", "ordered": false, "items": [
+          [{ "kind": "text", "text": "要点一" }],
+          [{ "kind": "text", "text": "要点二" }]
+        ] }
+      ]
+    },
+    {
+      "name": "bold-swallows-source-mark-verbatim",
+      "markdown": "**[来源 C1]**",
+      "note": "bold 优先消费且内容 verbatim:来源标记被包在粗体标记内时不产生 source 节点,不可点。",
+      "expect": [
+        { "kind": "paragraph", "children": [{ "kind": "bold", "text": "[来源 C1]" }] }
+      ]
+    },
+    {
+      "name": "table-escaped-pipe-downgrade",
+      "markdown": "| a | b |\n| --- | --- |\n| x\\|y | 2 |",
+      "note": "不支持 \\| 转义:该行被切成 3 格 ≠ 表头 2 格,整个表格(含分隔行)降级为字面段落。",
+      "expect": [
+        { "kind": "paragraph", "children": [{ "kind": "text", "text": "| a | b |\n| --- | --- |\n| x\\|y | 2 |" }] }
+      ]
+    }
+  ]
+}
