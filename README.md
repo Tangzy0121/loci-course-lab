@@ -3,14 +3,16 @@
 > 课程：人工智能与大数据基础及应用  
 > 当前阶段：课程化包装、验证和展览馆发布已完成；最终课程报告在本机 `delivery/` 生成。
 
-本项目是作者既有 **Loci 个人学习 Agent** 的独立 Web 课程版。代码来自 Loci 的 `prototype/`，不包含原项目的鸿蒙客户端、服务端、管理后台和私有开发历史。
+本项目是作者既有 **Loci 个人学习 Agent** 的独立 Web 课程版。统一开发口径为：**基于既有 Loci，使用华为云码道 CLI 完成项目分析、基线验证和 SDD 设计，并在其分析结果上完成课程版适配与发布。**
+
+代码来自 Loci 的 `prototype/`，不包含原项目的鸿蒙客户端、服务端、管理后台和私有开发历史。
 
 - 原始项目：Loci 个人学习 Agent
 - 基线提交：`b4e013ec0dbce3791fb711344b241dc2b82d5113`
 - 产品宣传与既有界面素材：https://www.chenhaozhe.com/works/loci
 - 公开课程版仓库：https://github.com/Tangzy0121/loci-course-lab
 - 展览馆作品：https://gallery.developer.huaweicloud.com/gallery/00b6e48b07001000
-- 课程版开发方式：华为云码道 CodeArts，按 `docs/codearts-runbook.md` 留存真实过程证据
+- 课程版开发方式：华为云码道 CodeArts CLI 辅助二次开发，真实分工见 `docs/development-report.md`
 
 ## 本次课程版交付范围
 
