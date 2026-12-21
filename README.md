@@ -1,13 +1,15 @@
 # Loci 学习助手课程版
 
 > 课程：人工智能与大数据基础及应用  
-> 当前阶段：课程化包装与验证完成；展览馆发布和最终报告见 `docs/` 中的最新记录。
+> 当前阶段：课程化包装、验证和展览馆发布已完成；最终课程报告在本机 `delivery/` 生成。
 
 本项目是作者既有 **Loci 个人学习 Agent** 的独立 Web 课程版。代码来自 Loci 的 `prototype/`，不包含原项目的鸿蒙客户端、服务端、管理后台和私有开发历史。
 
 - 原始项目：Loci 个人学习 Agent
 - 基线提交：`b4e013ec0dbce3791fb711344b241dc2b82d5113`
 - 产品宣传与既有界面素材：https://www.chenhaozhe.com/works/loci
+- 公开课程版仓库：https://github.com/Tangzy0121/loci-course-lab
+- 展览馆作品：https://gallery.developer.huaweicloud.com/gallery/00b6e48b07001000
 - 课程版开发方式：华为云码道 CodeArts，按 `docs/codearts-runbook.md` 留存真实过程证据
 
 ## 本次课程版交付范围
@@ -46,6 +48,7 @@ npm run build
 
 | 文件 | 用途 |
 | --- | --- |
+| [`docs/publication-report.md`](docs/publication-report.md) | 展览馆作品链接、实际活动名称与发布结果 |
 | [`docs/development-report.md`](docs/development-report.md) | 码道 CLI 实际会话、积分中断与后续包装分工 |
 | [`docs/acceptance-report.md`](docs/acceptance-report.md) | 最终课程化包装的实际验收结果 |
 | [`docs/course-spec.md`](docs/course-spec.md) | 码道 SDD 探索的后续功能方案，非最终已实现范围 |

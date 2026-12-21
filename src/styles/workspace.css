@@ -1,3 +1,4 @@
+@charset "UTF-8";
 .workspace-page { overflow: hidden; }
 .workspace-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 0 var(--page-x); }
 .workspace-mode-tabs button { min-height: 44px; border: 0; border-bottom: 1px solid var(--line); color: var(--ink-muted); background: transparent; font-size: var(--font-control); font-weight: 600; }

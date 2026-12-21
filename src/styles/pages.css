@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /* Today */
 .page--today { position: relative; display: flex; flex-direction: column; overflow: hidden; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 .page--today .page-header { flex: 0 0 auto; margin-bottom: 48px; }
