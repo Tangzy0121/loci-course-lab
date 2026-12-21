@@ -45,7 +45,7 @@ export function CreateProjectPage() {
           <section className="flow-stage" aria-labelledby="source-stage-title">
             <p className="eyebrow">01 · 来源</p>
             <h1 id="source-stage-title">选择学习资料</h1>
-            <p className="flow-stage__intro">支持 PDF、Markdown、DOCX，仅用于原型展示。</p>
+            <p className="flow-stage__intro">可交互原型：仅记录文件名称与大小，不读取或上传正文。</p>
             <input ref={inputRef} className="sr-only" type="file" accept=".pdf,.md,.markdown,.docx" onChange={pickFile} />
             {!draft.file ? (
               <button className="file-drop" type="button" onClick={() => inputRef.current?.click()}>
@@ -75,7 +75,7 @@ export function CreateProjectPage() {
               <fieldset><legend>书籍颜色 <small>用于书封折角与书内重点标记。</small></legend><div className="theme-choice">{themeOptions.map(([id, label]) => <button key={id} type="button" aria-label={label} aria-pressed={draft.themeColorId === id} onClick={() => dispatch({ type: 'patch_draft', patch: { themeColorId: id } })}><i style={{ background: `var(--book-${id})` }} /><span>{label}</span></button>)}</div></fieldset>
               <div className="theme-preview" style={{ '--project-theme': `var(--book-${draft.themeColorId})` } as CSSProperties}><div className="theme-preview__cover"><small>今天创建</small><strong>我的学习书</strong><i /></div><div className="theme-preview__accent"><strong>关键判断</strong><span>颜色只标记重点，正文保持中性。</span></div></div>
             </div>
-            <footer className="flow-actions"><Button variant="ghost" icon="back" onClick={() => setStep(1)}>上一步</Button><Button variant="primary" iconAfter="arrow" disabled={!draft.goal.trim()} onClick={() => dispatch({ type: 'create_plan' })}>生成方案</Button></footer>
+            <footer className="flow-actions"><Button variant="ghost" icon="back" onClick={() => setStep(1)}>上一步</Button><Button variant="primary" iconAfter="arrow" disabled={!draft.goal.trim()} onClick={() => dispatch({ type: 'create_plan' })}>查看演示方案</Button></footer>
           </section>
         )}
       </main>

@@ -1,0 +1,6 @@
+COURSE_INFO.local.md
+delivery/
+node_modules/
+dist/
+.security/
+.opencode/

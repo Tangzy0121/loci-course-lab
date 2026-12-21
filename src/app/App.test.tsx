@@ -20,6 +20,7 @@ describe('mobile prototype shell', () => {
 
     expect(html).toContain('<header class="mobile-identity" aria-label="loci">')
     expect(html).toContain('<strong>loci</strong>')
+    expect(html).toContain('课程原型')
     expect(html).toContain('aria-label="打开导航"')
     expect(html).not.toContain('<nav')
     expect(html).not.toContain('Profile')
@@ -124,7 +125,8 @@ describe('mobile prototype shell', () => {
     expect(pdf).toContain('aria-label="完整原件阅读器"')
     expect(pdf).toContain('role="tablist"')
     expect(pdf).toContain('原文文本 · 第')
-    expect(pdf).toContain('打开原文件')
+    expect(pdf).toContain('原文件未接入')
+    expect(pdf).toContain('演示摘录')
 
     const docxProject = { ...project, sources: project.sources?.slice(2), source: project.sources![2] }
     const docx = renderToStaticMarkup(<OriginalReader project={docxProject} />)

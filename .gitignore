@@ -23,6 +23,11 @@ cover-tmp/
 *.pem
 *.key
 
+# CodeArts local runtime state; SDD specs remain trackable.
+.security/
+.opencode/
+.codeartsdoer/mem-exp-config.json
+
 # OS/editor files.
 .DS_Store
 Thumbs.db

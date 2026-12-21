@@ -41,11 +41,11 @@ export function OriginalReader({ project, targetAnchor }: {
         {sources.map((item) => <button key={item.id} type="button" role="tab" aria-selected={item.id === source.id} onClick={() => selectSource(item)}>{item.name}</button>)}
       </div>}
       <header className="original-reader__header">
-        <div><h1>{source.name}</h1><p>{source.format === 'PDF' ? 'PDF 原文文本，版式、图表与公式请打开原文件核验' : source.format === 'DOCX' ? '原文文本，版式可能与原文件不同' : `版本 ${source.version ?? 1}`}</p></div>
-        <button type="button" className="original-reader__open">打开原文件</button>
+        <div><h1>{source.name}</h1><p>{source.format === 'PDF' ? 'PDF 演示摘录，版式、图表与公式不在课程原型中核验' : source.format === 'DOCX' ? '原文文本，版式可能与原文件不同' : `版本 ${source.version ?? 1}`}</p></div>
+        <button type="button" className="original-reader__open" disabled title="课程原型未接入文件系统">原文件未接入</button>
       </header>
       <article className="original-reader__text">
-        <p className="eyebrow">{source.format === 'PDF' ? `原文文本 · 第 ${page} 页` : source.format === 'DOCX' ? '原文文本 · 第 1 段' : 'Markdown 原文'}</p>
+        <p className="eyebrow">演示摘录 · {source.format === 'PDF' ? `原文文本 · 第 ${page} 页` : source.format === 'DOCX' ? '原文文本 · 第 1 段' : 'Markdown 原文'}</p>
         <p>{matchingAnchors.find((anchor) => anchor.location.includes(String(page)))?.excerpt ?? '监督学习依赖带标签样本提供反馈。损失函数描述预测与目标之间的差异，优化过程据此更新参数。'}</p>
         <h2>核查与应用</h2><p>训练数据上的拟合不能替代独立评估。阅读时应同时记录定义、适用条件和来源位置。</p>
         {source.format === 'PDF' && <nav aria-label="PDF 页码"><button type="button" onClick={() => setPage((value) => Math.max(1, value - 1))}>上一页</button><span>{page}/{pageCount}</span><button type="button" onClick={() => setPage((value) => Math.min(pageCount, value + 1))}>下一页</button></nav>}

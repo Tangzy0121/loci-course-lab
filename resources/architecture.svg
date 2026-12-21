@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#52525b"/>
+    </marker>
+    <style>
+      .title{font:700 34px 'Microsoft YaHei',sans-serif;fill:#18181b}
+      .sub{font:400 17px 'Microsoft YaHei',sans-serif;fill:#71717a}
+      .section{font:700 21px 'Microsoft YaHei',sans-serif;fill:#18181b}
+      .body{font:400 17px 'Microsoft YaHei',sans-serif;fill:#3f3f46}
+      .small{font:400 15px 'Microsoft YaHei',sans-serif;fill:#52525b}
+      .box{fill:#fff;stroke:#d4d4d8;stroke-width:1.5;rx:18}
+      .dark{fill:#18181b;stroke:#18181b;stroke-width:1.5;rx:18}
+      .darktext{font:700 21px 'Microsoft YaHei',sans-serif;fill:#fff}
+      .darkbody{font:400 17px 'Microsoft YaHei',sans-serif;fill:#e4e4e7}
+      .arrow{stroke:#52525b;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1280" height="760" fill="#f4f4f0"/>
+  <text x="64" y="70" class="title">Loci 学习助手课程版 · 系统架构</text>
+  <text x="64" y="105" class="sub">可交互 Web 原型 / React 18 + TypeScript + Vite / 无后端</text>
+
+  <rect x="64" y="160" width="220" height="390" class="dark"/>
+  <text x="94" y="205" class="darktext">页面层</text>
+  <text x="94" y="250" class="darkbody">今日推荐</text>
+  <text x="94" y="285" class="darkbody">学习库与新建流程</text>
+  <text x="94" y="320" class="darkbody">方案确认</text>
+  <text x="94" y="355" class="darkbody">学习书 / 原件</text>
+  <text x="94" y="390" class="darkbody">问答演示 / 复习</text>
+  <text x="94" y="425" class="darkbody">设置与课程说明</text>
+  <text x="94" y="500" class="small" fill="#a1a1aa">统一“课程原型”边界</text>
+
+  <rect x="350" y="160" width="250" height="390" class="box"/>
+  <text x="380" y="205" class="section">统一状态层</text>
+  <text x="380" y="255" class="body">PrototypeContext</text>
+  <text x="380" y="292" class="body">Reducer + Actions</text>
+  <text x="380" y="345" class="small">项目与页面状态</text>
+  <text x="380" y="378" class="small">创建流程与目录</text>
+  <text x="380" y="411" class="small">学习书 / 原件切换</text>
+  <text x="380" y="444" class="small">复习与问答演示</text>
+  <text x="380" y="500" class="small">预置数据明确标识</text>
+
+  <rect x="666" y="160" width="250" height="180" class="box"/>
+  <text x="696" y="205" class="section">受控内容渲染</text>
+  <text x="696" y="248" class="body">parseChapterMarkdown</text>
+  <text x="696" y="283" class="body">MarkdownReader</text>
+  <text x="696" y="316" class="small">React 文本节点 · 无 HTML 注入</text>
+
+  <rect x="666" y="370" width="250" height="180" class="box"/>
+  <text x="696" y="415" class="section">本地偏好</text>
+  <text x="696" y="458" class="body">localPrefs</text>
+  <text x="696" y="493" class="body">学习深度 / 来源提示</text>
+  <text x="696" y="526" class="small">读写失败回落默认值</text>
+
+  <rect x="982" y="160" width="234" height="390" class="box"/>
+  <text x="1012" y="205" class="section">浏览器运行</text>
+  <text x="1012" y="255" class="body">localStorage</text>
+  <text x="1012" y="292" class="body">Vite 静态构建</text>
+  <text x="1012" y="355" class="small">无服务端</text>
+  <text x="1012" y="388" class="small">无模型密钥</text>
+  <text x="1012" y="421" class="small">无文件上传</text>
+  <text x="1012" y="454" class="small">无云同步</text>
+  <text x="1012" y="500" class="small">npm test / npm run build</text>
+
+  <path d="M284 355 L350 355" class="arrow"/>
+  <path d="M600 255 L666 255" class="arrow"/>
+  <path d="M600 455 L666 455" class="arrow"/>
+  <path d="M916 255 L982 255" class="arrow"/>
+  <path d="M916 455 L982 455" class="arrow"/>
+
+  <rect x="64" y="610" width="1152" height="90" fill="#e4e4e7" rx="16"/>
+  <text x="94" y="650" class="section">验证</text>
+  <text x="190" y="650" class="body">8 个测试文件 · 66 项测试通过 · TypeScript 检查通过 · 生产构建通过 · 浏览器主要流程验收</text>
+  <text x="94" y="680" class="small">边界：真实 AI 学习书、AI 问答、PDF/DOCX 解析、文件上传与云同步不在本次课程版验收范围</text>
+</svg>

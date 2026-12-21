@@ -196,7 +196,7 @@ function reducer(state: PrototypeState, action: Action): PrototypeState {
         return {
           ...project,
           status: 'active' as const,
-          notice: { id: `notice-${project.id}`, tone: 'info' as const, title: '第一章已经可以阅读', detail: '后续章节会继续生成，你可以随时离开并从学习库恢复。', actionLabel: '开始第一章' },
+          notice: { id: `notice-${project.id}`, tone: 'info' as const, title: '演示学习书已就绪', detail: '本课程版使用预置内容展示阅读与复习流程，不生成真实章节。', actionLabel: '开始阅读' },
           chapters: project.chapters.map((chapter, index) => ({ ...chapter, taskState: index === 0 ? 'ready' as const : index === 1 ? 'running' as const : 'pending' as const })),
         }
       })

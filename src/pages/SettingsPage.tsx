@@ -1,5 +1,6 @@
 import { PageHeader } from '../components/shell/PageHeader'
 import { Icon } from '../components/ui/Icon'
+import { COURSE_EDITION } from '../data/courseEdition'
 import {
   DEPTH_CHOICES,
   useLocalPrefs,
@@ -44,6 +45,15 @@ export function SettingsPage() {
       </section>
 
       <p className="prototype-disclosure">学习深度与来源提示保存在本机浏览器并即时生效：新项目会默认沿用这里的深度，对话中的来源定位按开关显示。系统提醒尚未接通。</p>
+
+      <section className="preference-section course-edition-panel" aria-labelledby="course-edition-title">
+        <header>
+          <p className="eyebrow">课程版说明</p>
+          <h2 id="course-edition-title">{COURSE_EDITION.title}</h2>
+        </header>
+        <p className="prototype-disclosure">{COURSE_EDITION.disclosure}</p>
+        <p className="prototype-disclosure">{COURSE_EDITION.course} · {COURSE_EDITION.year}</p>
+      </section>
     </section>
   )
 }

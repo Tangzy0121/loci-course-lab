@@ -35,7 +35,7 @@ export function PlanPage() {
           <p className="eyebrow">03 · 确认</p>
           <h1>{activeProject.shortTitle ?? activeProject.title}</h1>
           <dl><div><dt>水平</dt><dd>{activeProject.level}</dd></div><div><dt>深度</dt><dd>{activeProject.depth}</dd></div><div><dt>时间</dt><dd>{activeProject.chapters.reduce((sum, chapter) => sum + chapter.estimatedMinutes, 0)} 分钟</dd></div></dl>
-          <div className="plan-rationale"><Icon name="spark" size={18} /><div><strong>方案依据</strong><p>先建立框架，再用例子验证。确认后优先生成第一章。</p></div></div>
+          <div className="plan-rationale"><Icon name="spark" size={18} /><div><strong>方案依据</strong><p>演示方案基于预置数据，用于展示目录编辑与确认流程，不生成真实章节。</p></div></div>
         </section>
         <section className="plan-outline" aria-labelledby="plan-outline-title">
           <header><div><p className="eyebrow">学习路径</p><h2 id="plan-outline-title">{activeProject.chapters.length} 章</h2></div><span>可编辑</span></header>
@@ -50,7 +50,7 @@ export function PlanPage() {
           </ol>
         </section>
       </main>
-      <footer className="sticky-action-bar"><Button variant="accent" iconAfter="arrow" onClick={() => dispatch({ type: 'confirm_plan' })}>确认并生成</Button></footer>
+      <footer className="sticky-action-bar"><Button variant="accent" iconAfter="arrow" onClick={() => dispatch({ type: 'confirm_plan' })}>确认并查看演示</Button></footer>
     </div>
   )
 }

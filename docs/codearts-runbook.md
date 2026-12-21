@@ -1,4 +1,6 @@
-# 华为云码道执行手册
+# 华为云码道执行手册（初始计划）
+
+> 说明：本文件保留最初的 IDE/CLI 执行计划。实际使用官方码道 CLI 完成了项目分析、基线复验和 SDD 需求/设计；积分在任务规划阶段耗尽，后续按“仅包装可交互原型”收敛。真实分工和会话编号见 `docs/development-report.md`，最终验收见 `docs/acceptance-report.md`。
 
 日期：2026-12-21  
 项目根目录：`E:/Tang_Project/repos/loci-course-lab`
